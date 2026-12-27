@@ -11,6 +11,5 @@ that do not state the same thing. A row whose name contains `<crate>` is a row f
 | `licenses` | check | the license of every crate against the list of `deny.toml` |
 | `compilation-browser-<crate>` | check | the crate, compiled for the browser |
 | `gates` | check | every gate that judges the tree |
-| `gates` | package | the program that judges the tree, the coverage and the message of a commit |
 | `default` | shell | the dev shell `dioxus_kit` |
 | `formatter` | formatter | the formatter of `nix fmt` |

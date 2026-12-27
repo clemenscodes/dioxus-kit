@@ -1,7 +1,6 @@
 [workspace]
 resolver = "3"
 members = [
-  "gates",
   "crates/frame/infrastructure/container/dioxus",
   "crates/frame/infrastructure/region/dioxus",
   "crates/toast/application",
@@ -25,7 +24,6 @@ unsafe_code = "forbid"
 name = "dioxus_kit"
 
 [workspace.dependencies]
-rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
 browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
 frame_infrastructure_container_dioxus = { path = "crates/frame/infrastructure/container/dioxus" }
