@@ -179,8 +179,8 @@ dependencies = [
 
 [[package]]
 name = "browser_application"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.0#af01436a6f6954060017a6c0b06a75a08ed37d20"
+version = "0.4.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
 dependencies = [
  "browser_core_entry",
  "browser_core_file",
@@ -190,24 +190,24 @@ dependencies = [
 
 [[package]]
 name = "browser_core_entry"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.0#af01436a6f6954060017a6c0b06a75a08ed37d20"
+version = "0.4.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_core_file"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.0#af01436a6f6954060017a6c0b06a75a08ed37d20"
+version = "0.4.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.0#af01436a6f6954060017a6c0b06a75a08ed37d20"
+version = "0.4.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
 dependencies = [
  "domain_driven_design_core",
 ]
@@ -942,7 +942,7 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "frame_infrastructure_container_dioxus"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -952,7 +952,7 @@ dependencies = [
 
 [[package]]
 name = "frame_infrastructure_region_dioxus"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -1049,7 +1049,7 @@ dependencies = [
 
 [[package]]
 name = "gates"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "rust_harness_gates",
 ]
@@ -2254,7 +2254,7 @@ dependencies = [
 
 [[package]]
 name = "toast_application"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "domain_driven_design_core",
  "toast_core_announcement",
@@ -2263,14 +2263,14 @@ dependencies = [
 
 [[package]]
 name = "toast_core_announcement"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "toast_core_queue"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "domain_driven_design_core",
  "toast_core_announcement",
@@ -2278,7 +2278,7 @@ dependencies = [
 
 [[package]]
 name = "toast_infrastructure_queue_store_dioxus"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "dioxus",
  "dioxus-ssr",

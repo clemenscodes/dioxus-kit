@@ -11,7 +11,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2024"
 publish = false
 license = "MIT"
@@ -27,7 +27,7 @@ name = "dioxus_kit"
 [workspace.dependencies]
 rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
 frame_infrastructure_container_dioxus = { path = "crates/frame/infrastructure/container/dioxus" }
 frame_infrastructure_region_dioxus = { path = "crates/frame/infrastructure/region/dioxus" }
 toast_application = { path = "crates/toast/application" }

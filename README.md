@@ -23,8 +23,8 @@ A program depends on the crates it uses, each pinned to a tag:
 
 ```toml
 [dependencies]
-toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
-toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
+toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
+toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
 ```
 
 The `README.md` of each crate and its book under `docs` state how it is used.
