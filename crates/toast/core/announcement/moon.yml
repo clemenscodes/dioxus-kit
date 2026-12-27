@@ -1,0 +1,52 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'toast_core_announcement'
+language: 'rust'
+stack: 'frontend'
+layer: 'library'
+tags: ['crate', 'toast', 'domain']
+
+tasks:
+  cargo/compilation/browser:
+    toolchain: 'system'
+    command: 'cargo check --release --locked --target wasm32-unknown-unknown --package $project'
+    env:
+      CARGO_TARGET_DIR: '$workspaceRoot/target/moon/compilation'
+    options:
+      envOverride: true
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:toolchain'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Cargo.toml'
+      - '*.rs'
+      - 'src/**/*'
+
+  nix/build/compilation/browser:
+    toolchain: 'system'
+    command: 'nix build --no-link --print-build-logs .#checks.x86_64-linux.compilation-browser-$project'
+    options:
+      runInCI: false
+    deps:
+      - target: '~:sources'
+        cacheStrategy: 'hash'
+      - target: 'workspace:flake'
+        cacheStrategy: 'hash'
+      - target: 'workspace:cargo_setting'
+        cacheStrategy: 'hash'
+    inputs:
+      - 'Cargo.toml'
+      - '*.rs'
+      - 'src/**/*'
+
+  ci:
+    deps:
+      - '~:cargo/compilation/browser'
+
+  pure:
+    deps:
+      - '~:nix/build/compilation/browser'

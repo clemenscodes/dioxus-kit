@@ -1,0 +1,19 @@
+[package]
+name = "toast_core_announcement"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The announcement of a toast: its status, its title, its description and its lifetime."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+fixture = []
+
+[dependencies]
+domain_driven_design_core.workspace = true

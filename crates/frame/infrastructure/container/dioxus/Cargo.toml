@@ -1,0 +1,21 @@
+[package]
+name = "frame_infrastructure_container_dioxus"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The containers of a frame in Dioxus: the card, the page and the dialog, without a look of their own."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+browser_application.workspace = true
+dioxus.workspace = true
+dioxus-primitives.workspace = true
+
+[dev-dependencies]
+dioxus-ssr.workspace = true

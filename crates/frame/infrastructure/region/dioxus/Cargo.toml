@@ -1,0 +1,20 @@
+[package]
+name = "frame_infrastructure_region_dioxus"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The region of a frame that renders nothing in Dioxus."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+browser_application.workspace = true
+dioxus.workspace = true
+
+[dev-dependencies]
+dioxus-ssr.workspace = true

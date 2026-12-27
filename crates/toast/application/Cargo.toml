@@ -1,0 +1,18 @@
+[package]
+name = "toast_application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The use cases of the toasts: the announcement, the dismissal and the list of the toasts."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+toast_core_announcement.workspace = true
+toast_core_queue.workspace = true

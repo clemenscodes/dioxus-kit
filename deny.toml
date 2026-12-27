@@ -22,7 +22,7 @@
 confidence-threshold = 0.9
 
 # Permissive, plus MPL-2.0. MPL is copyleft per file rather than per program,
-# so using an unmodified MPL crate as a dependency carries no obligation beyond
+# so using an unmodified MPL crate as a dependency brings no obligation beyond
 # attribution, which the disclosure below provides.
 #
 # Adding an entry here is a deliberate act. Whoever adds one should be able to
@@ -47,7 +47,7 @@ allow = [
 # The workspace crates are checked like everything else rather than skipped.
 # Skipping them is the usual setting and it would defeat the purpose here,
 # because the leak this gate is built for is a first party crate under a
-# license the product cannot carry.
+# license the product cannot have.
 private = { ignore = false }
 
 exceptions = []

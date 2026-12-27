@@ -1,8 +1,4 @@
 /target
-Cargo.lock.bak
-*.swp
-.DS_Store
-
-# Nix build symlink & direnv
-/result
-.direnv
+/result*
+/.direnv
+/.moon/cache

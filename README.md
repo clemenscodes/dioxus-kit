@@ -1,47 +1,37 @@
-# dioxus-kit
+# Dioxus Kit
 
-App-agnostic utilities for Dioxus web apps.
+Building blocks for web applications in Dioxus that know no application: a queue of toasts, and the
+containers of a frame, a card, a page and a dialog. They bring structure and behavior and no look, so
+every program styles them itself.
+
+## What it contains
+
+| Crate | What it is |
+|---|---|
+| `toast_application` | the use cases of the toasts: `Announcer`, `Announcement`, `Dismissal` and `ToastQuery` |
+| `toast_infrastructure_queue_store_dioxus` | the store of the toasts in a signal of Dioxus |
+| `toast_core_announcement`, `toast_core_queue` | the domain of the toasts, which only the crates above reach |
+| `frame_infrastructure_container_dioxus` | `Card`, `Page` and `Dialog`, which show the regions of a `Frame` |
+| `frame_infrastructure_region_dioxus` | `EmptyRegion`, the region of a frame that shows nothing |
+
+The traits `Frame` and `Region` come from the crate `browser_application` of
+[browser-kit](https://github.com/clemenscodes/browser-kit).
 
 ## Usage
 
-Add it as a git dependency, pinned to a tag:
+A program depends on the crates it uses, each pinned to a tag:
 
 ```toml
 [dependencies]
-dioxus-kit = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.5.1" }
+toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
+toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.0" }
 ```
 
-## The building blocks of domain driven design
+The `README.md` of each crate and its book under `docs` state how it is used.
 
-`crates/stack/domain_driven_design` holds a copy of the crates
-`stack_domain_driven_design_core` and
-`stack_domain_driven_design_adapter_repository_memory`, the same content as
-every other repository that inlines them. The frames of this kit build on the
-`Render` and `Frame` of browser-kit, whose regions ask for the `Model` of that
-crate.
+## Development
 
-The rule: there is exactly one copy of these crates in an application. The kit
-keeps its own copy for its own build and tests, and replaces the copy of
-browser-kit with it:
+`nix develop` enters the dev shell, and `moon ci --downstream deep --include-relations` is the gate.
+`CLAUDE.md` and the files directly in `docs` contain the rules.
 
-```toml
-[patch."https://github.com/clemenscodes/browser-kit"]
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-```
-
-Every application that uses the kit replaces the copies of both kits with its
-own inlined copy:
-
-```toml
-[patch."https://github.com/clemenscodes/browser-kit"]
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
-
-[patch."https://github.com/clemenscodes/dioxus-kit"]
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
-```
-
-The order of a release: commit and tag browser-kit first, then move this kit
-to that tag and tag it, then move every application to both tags and add the
-patches of both kits.
+The license is MIT, and `deny.toml` lists the licenses a dependency may have.

@@ -1,37 +1,42 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
-  "crates/dioxus-kit",
-  "crates/stack/domain_driven_design/adapter/repository/memory",
-  "crates/stack/domain_driven_design/core",
+  "gates",
+  "crates/frame/infrastructure/container/dioxus",
+  "crates/frame/infrastructure/region/dioxus",
+  "crates/toast/application",
+  "crates/toast/core/announcement",
+  "crates/toast/core/queue",
+  "crates/toast/infrastructure/queue_store/dioxus",
 ]
 
 [workspace.package]
-authors = ["clemenscodes"]
+version = "0.6.0"
 edition = "2024"
-license = "MIT"
-version = "0.2.0"
 publish = false
+license = "MIT"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
-[workspace.dependencies]
-dioxus = { version = "=0.7.10" }
-stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync"] }
-wasm-bindgen-futures = "=0.4.80"
+[workspace.lints.clippy]
 
-# browser-kit carries its own copy of the building blocks. The copy of this
-# repository takes its place, so a model of dioxus-kit is the model the regions
-# of browser-kit ask for.
-[patch."https://github.com/clemenscodes/browser-kit"]
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
+[workspace.metadata.crane]
+name = "dioxus_kit"
+
+[workspace.dependencies]
+rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
+domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+frame_infrastructure_container_dioxus = { path = "crates/frame/infrastructure/container/dioxus" }
+frame_infrastructure_region_dioxus = { path = "crates/frame/infrastructure/region/dioxus" }
+toast_application = { path = "crates/toast/application" }
+toast_core_announcement = { path = "crates/toast/core/announcement" }
+toast_core_queue = { path = "crates/toast/core/queue" }
+toast_infrastructure_queue_store_dioxus = { path = "crates/toast/infrastructure/queue_store/dioxus" }
+dioxus = "=0.7.10"
+dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "9a758255ea26e2b20c8cecf4c1c946feb9e71da7", default-features = false }
+dioxus-ssr = "=0.7.10"
 
 [profile.release]
-codegen-units = 16
-opt-level = 3
-lto = false
-panic = 'unwind'
-strip = "symbols"
+codegen-units = 1

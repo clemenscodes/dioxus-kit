@@ -1,0 +1,6 @@
+nouns = ["warning"]
+
+[languages]
+dioxus = ["APP", "Attribute", "Callback", "GlobalAttributes", "extends", "key", "new_with_props", "rebuild_to_vec", "render_immediate_to_vec"]
+dioxus-primitives = ["DialogContent", "DialogRoot", "dialog", "dioxus_primitives", "on_open_change", "open"]
+dioxus-ssr = ["render"]
