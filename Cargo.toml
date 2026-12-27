@@ -1,15 +1,33 @@
 [workspace]
 resolver = "2"
-members = ["crates/dioxus-kit"]
+members = [
+  "crates/dioxus-kit",
+  "crates/stack/domain_driven_design/adapter/repository/memory",
+  "crates/stack/domain_driven_design/core",
+]
 
 [workspace.package]
 authors = ["clemenscodes"]
 edition = "2024"
 license = "MIT"
 version = "0.2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
 
 [workspace.dependencies]
 dioxus = { version = "=0.7.10" }
+stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
+stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync"] }
+wasm-bindgen-futures = "=0.4.80"
+
+# browser-kit carries its own copy of the building blocks. The copy of this
+# repository takes its place, so a model of dioxus-kit is the model the regions
+# of browser-kit ask for.
+[patch."https://github.com/clemenscodes/browser-kit"]
+stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
 
 [profile.release]
 codegen-units = 16

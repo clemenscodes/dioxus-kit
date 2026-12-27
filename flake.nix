@@ -64,8 +64,18 @@
         };
 
         # Cache cargo dependencies separately so a code-only change doesn't
-        # rebuild the world.
-        cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+        # rebuild the world. browser-kit compiles against the building blocks of
+        # this repository, so they keep their real sources here.
+        cargoArtifacts = craneLib.buildDepsOnly (commonArgs
+          // {
+            extraDummyScript = ''
+              for crate in core adapter/repository/memory; do
+                blocks=crates/stack/domain_driven_design/$crate
+                rm -rf $out/$blocks/src
+                cp -r --no-preserve=mode ${src}/$blocks/src $out/$blocks/src
+              done
+            '';
+          });
 
         dioxusKit = craneLib.buildPackage (commonArgs // {inherit cargoArtifacts;});
 

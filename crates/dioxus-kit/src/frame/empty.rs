@@ -3,23 +3,26 @@
 
 use browser_kit::frame::Render;
 use dioxus::prelude::*;
+use stack_domain_driven_design_core::layer::{Layer, PresentationLayer};
+use stack_domain_driven_design_core::model::Model;
+use stack_domain_driven_design_core::view::View;
 
 /// The published view contract for [`Empty`] (carries nothing).
 #[derive(Clone, PartialEq, Default)]
 pub struct EmptyView;
 
-impl ddd::Layered for EmptyView {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EmptyView {
+    type Layer = PresentationLayer;
 }
 
-impl ddd::View for EmptyView {}
+impl View for EmptyView {}
 
 /// The internal model for [`Empty`] (carries nothing).
 #[derive(Clone, PartialEq, Default)]
 pub struct EmptyModel;
 
-impl ddd::Layered for EmptyModel {
-    type Layer = ddd::PresentationLayer;
+impl Layer for EmptyModel {
+    type Layer = PresentationLayer;
 }
 
 impl From<&EmptyView> for EmptyModel {
@@ -28,7 +31,7 @@ impl From<&EmptyView> for EmptyModel {
     }
 }
 
-impl ddd::Model for EmptyModel {
+impl Model for EmptyModel {
     type View = EmptyView;
 }
 
