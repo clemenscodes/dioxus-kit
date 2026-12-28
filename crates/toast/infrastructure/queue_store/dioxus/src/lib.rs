@@ -1,13 +1,13 @@
 use dioxus::prelude::{ReadableExt, Signal, WritableExt};
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use toast_application::queue_store;
-use toast_core_queue::Queue;
+use toast_application::queue_store::record::QueueRecord;
 
 #[derive(Clone, Debug, PartialEq, Copy)]
 pub struct QueueStore {
-    queue_signal: Signal<Queue>,
+    record_signal: Signal<QueueRecord>,
 }
 
 impl Layer for QueueStore {
@@ -22,24 +22,24 @@ impl DrivenPort for QueueStore {}
 
 impl From<()> for QueueStore {
     fn from(_: ()) -> Self {
-        let queue = Queue::default();
-        let queue_signal = Signal::new(queue);
-        Self { queue_signal }
+        let queue_record = QueueRecord::default();
+        let record_signal = Signal::new(queue_record);
+        Self { record_signal }
     }
 }
 
 impl queue_store::QueueStore for QueueStore {
-    fn read_queue(&self) -> Queue {
-        self.queue_signal.peek().clone()
+    fn read_record(&self) -> QueueRecord {
+        self.record_signal.peek().clone()
     }
 
-    fn observe_queue(&self) -> Queue {
-        self.queue_signal.read().clone()
+    fn observe_record(&self) -> QueueRecord {
+        self.record_signal.read().clone()
     }
 
-    fn save_queue(&self, queue: Queue) {
-        let Self { mut queue_signal } = *self;
-        queue_signal.set(queue);
+    fn save_record(&self, queue_record: QueueRecord) {
+        let Self { mut record_signal } = *self;
+        record_signal.set(queue_record);
     }
 }
 
@@ -47,8 +47,8 @@ impl queue_store::QueueStore for QueueStore {
 mod tests {
     use super::*;
     use dioxus::prelude::*;
-    use domain_driven_design_core::command::SynchronousCommandHandler;
-    use domain_driven_design_core::query::SynchronousQueryHandler;
+    use domain_driven_design_application::command::SynchronousCommandHandler;
+    use domain_driven_design_application::query::SynchronousQueryHandler;
     use toast_application::announcement::Announcement;
     use toast_application::announcement::status::Status;
     use toast_application::announcer::Announcer;
@@ -69,30 +69,27 @@ mod tests {
                 }
             }
         }
-
-        pub(super) fn render_document(document: &mut VirtualDom) -> String {
-            document.render_immediate_to_vec();
-            dioxus_ssr::render(document)
-        }
     }
 
     #[test]
     fn every_change_of_the_queue_renders_the_toasts_again() {
-        let mut document = VirtualDom::new(helper::ToastList);
-        document.rebuild_to_vec();
-        let announcer: Announcer<QueueStore> = document.in_scope(ScopeId::APP, use_context);
+        let mut presentation = VirtualDom::new(helper::ToastList);
+        presentation.rebuild_to_vec();
+        let announcer: Announcer<QueueStore> = presentation.in_scope(ScopeId::APP, use_context);
         let title = String::from("The file is saved");
         let announcement = Announcement::from((Status::Success, title));
 
-        document.in_scope(ScopeId::APP, || announcer.dispatch_command(announcement));
-        let toast_document = helper::render_document(&mut document);
+        presentation.in_scope(ScopeId::APP, || announcer.dispatch_command(announcement));
+        presentation.render_immediate_to_vec();
+        let toast_output = dioxus_ssr::render(&presentation);
         let toasts = Vec::from_iter(announcer.resolve_query(ToastQuery));
         let identifier = toasts.first().map(Toast::identifier).unwrap();
         let dismissal = Dismissal::from(identifier);
-        document.in_scope(ScopeId::APP, || announcer.dispatch_command(dismissal));
-        let empty_document = helper::render_document(&mut document);
+        presentation.in_scope(ScopeId::APP, || announcer.dispatch_command(dismissal));
+        presentation.render_immediate_to_vec();
+        let output = dioxus_ssr::render(&presentation);
 
-        assert_eq!(toast_document, "<p>The file is saved</p>");
-        assert_eq!(empty_document, "");
+        assert_eq!(toast_output, "<p>The file is saved</p>");
+        assert_eq!(output, "");
     }
 }

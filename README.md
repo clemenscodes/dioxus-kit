@@ -10,7 +10,7 @@ every program styles them itself.
 |---|---|
 | `toast_application` | the use cases of the toasts: `Announcer`, `Announcement`, `Dismissal` and `ToastQuery` |
 | `toast_infrastructure_queue_store_dioxus` | the store of the toasts in a signal of Dioxus |
-| `toast_core_announcement`, `toast_core_queue` | the domain of the toasts, which only the crates above reach |
+| `toast_core_announcement`, `toast_core_queue` | the domain of the toasts, which only `toast_application` reaches |
 | `frame_infrastructure_container_dioxus` | `Card`, `Page` and `Dialog`, which show the regions of a `Frame` |
 | `frame_infrastructure_region_dioxus` | `EmptyRegion`, the region of a frame that shows nothing |
 
@@ -23,8 +23,8 @@ A program depends on the crates it uses, each pinned to a tag:
 
 ```toml
 [dependencies]
-toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
-toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.6.1" }
+toast_application = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.0" }
+toast_infrastructure_queue_store_dioxus = { git = "https://github.com/clemenscodes/dioxus-kit", tag = "v0.7.0" }
 ```
 
 The `README.md` of each crate and its book under `docs` state how it is used.

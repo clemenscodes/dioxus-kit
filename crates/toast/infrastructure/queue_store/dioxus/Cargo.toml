@@ -13,10 +13,9 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 dioxus.workspace = true
 toast_application.workspace = true
-toast_core_queue.workspace = true
 
 [dev-dependencies]
 dioxus-ssr.workspace = true

@@ -1,9 +1,14 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod toast;
 
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::slice;
+use alloc::vec::Vec;
+use core::slice;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use toast::Toast;
 use toast::identifier::Identifier;
 use toast_core_announcement::Announcement;
@@ -71,12 +76,13 @@ impl<'queue> IntoIterator for &'queue Queue {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::{String, ToString};
     use toast_core_announcement::tests::fixture::announcement_factory;
 
     mod helper {
         use super::*;
 
-        pub(super) fn append_toasts(toast_count: usize) -> Queue {
+        pub(super) fn append_announcements(toast_count: usize) -> Queue {
             (0..toast_count).fold(Queue::default(), |queue, index| {
                 let announcement = announcement_factory(&index.to_string());
                 queue.append_announcement(announcement)
@@ -93,7 +99,7 @@ mod tests {
 
     #[test]
     fn a_queue_lists_its_toasts_in_the_order_of_their_announcements() {
-        let queue = helper::append_toasts(3);
+        let queue = helper::append_announcements(3);
 
         let titles = helper::title_texts(&queue);
 
@@ -102,7 +108,7 @@ mod tests {
 
     #[test]
     fn a_toast_past_the_limit_removes_the_oldest_toast() {
-        let queue = helper::append_toasts(TOAST_LIMIT + 1);
+        let queue = helper::append_announcements(TOAST_LIMIT + 1);
 
         let titles = helper::title_texts(&queue);
 
@@ -113,7 +119,7 @@ mod tests {
 
     #[test]
     fn a_queue_removes_only_the_toast_of_the_identifier() {
-        let queue = helper::append_toasts(3);
+        let queue = helper::append_announcements(3);
         let identifier = Identifier::default().increment_index();
 
         let queue = queue.remove_toast(identifier);
@@ -124,7 +130,7 @@ mod tests {
 
     #[test]
     fn the_identifier_of_a_removed_toast_is_never_used_again() {
-        let queue = helper::append_toasts(1);
+        let queue = helper::append_announcements(1);
         let identifier = Identifier::default();
         let announcement = announcement_factory("The file is saved");
 

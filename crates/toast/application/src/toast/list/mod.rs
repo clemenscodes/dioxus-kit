@@ -1,5 +1,6 @@
+use crate::queue_store::record::QueueRecord;
 use crate::toast::Toast;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::vec;
 use toast_core_queue::Queue;
 
@@ -12,8 +13,9 @@ impl Layer for ToastList {
     type Layer = ApplicationLayer;
 }
 
-impl From<Queue> for ToastList {
-    fn from(queue: Queue) -> Self {
+impl From<QueueRecord> for ToastList {
+    fn from(queue_record: QueueRecord) -> Self {
+        let queue = Queue::from(queue_record);
         let toasts = queue.into_iter().map(Toast::from).collect();
         Self { toasts }
     }

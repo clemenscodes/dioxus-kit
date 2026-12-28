@@ -1,12 +1,14 @@
 use crate::announcement::Announcement;
 use crate::dismissal::Dismissal;
 use crate::queue_store::QueueStore;
+use crate::queue_store::record::QueueRecord;
 use crate::toast::list::ToastList;
 use crate::toast::query::ToastQuery;
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::SynchronousQueryHandler;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::SynchronousQueryHandler;
+use toast_core_queue::Queue;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct Announcer<QueueStoreType> {
@@ -31,9 +33,9 @@ impl<QueueStoreType: QueueStore> SynchronousCommandHandler<Announcement>
     type Outcome = ();
 
     fn dispatch_command(&self, announcement: Announcement) {
-        let queue = self.queue_store.read_queue();
+        let queue = Queue::from(self.queue_store.read_record());
         let queue = queue.append_announcement(announcement.into());
-        self.queue_store.save_queue(queue);
+        self.queue_store.save_record(QueueRecord::from(queue));
     }
 }
 
@@ -43,16 +45,16 @@ impl<QueueStoreType: QueueStore> SynchronousCommandHandler<Dismissal>
     type Outcome = ();
 
     fn dispatch_command(&self, dismissal: Dismissal) {
-        let queue = self.queue_store.read_queue();
+        let queue = Queue::from(self.queue_store.read_record());
         let queue = queue.remove_toast(dismissal.identifier().into());
-        self.queue_store.save_queue(queue);
+        self.queue_store.save_record(QueueRecord::from(queue));
     }
 }
 
 impl<QueueStoreType: QueueStore> SynchronousQueryHandler<ToastQuery> for Announcer<QueueStoreType> {
     fn resolve_query(&self, _: ToastQuery) -> ToastList {
-        let queue = self.queue_store.observe_queue();
-        ToastList::from(queue)
+        let queue_record = self.queue_store.observe_record();
+        ToastList::from(queue_record)
     }
 }
 
@@ -63,15 +65,15 @@ mod tests {
     use crate::toast::Toast;
 
     mod helper {
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-        use domain_driven_design_core::port::{DrivenPort, Port};
+        use crate::queue_store::record::QueueRecord;
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+        use domain_driven_design_application::port::{DrivenPort, Port};
         use std::cell::RefCell;
-        use toast_core_queue::Queue;
 
         #[derive(Debug, Default)]
         pub(super) struct QueueStore {
-            queue: RefCell<Queue>,
+            queue_record: RefCell<QueueRecord>,
         }
 
         impl Layer for QueueStore {
@@ -85,16 +87,16 @@ mod tests {
         impl DrivenPort for QueueStore {}
 
         impl crate::queue_store::QueueStore for QueueStore {
-            fn read_queue(&self) -> Queue {
-                self.queue.borrow().clone()
+            fn read_record(&self) -> QueueRecord {
+                self.queue_record.borrow().clone()
             }
 
-            fn observe_queue(&self) -> Queue {
-                self.read_queue()
+            fn observe_record(&self) -> QueueRecord {
+                self.read_record()
             }
 
-            fn save_queue(&self, queue: Queue) {
-                self.queue.replace(queue);
+            fn save_record(&self, queue_record: QueueRecord) {
+                self.queue_record.replace(queue_record);
             }
         }
     }

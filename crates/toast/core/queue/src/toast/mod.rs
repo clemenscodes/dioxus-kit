@@ -1,7 +1,7 @@
 pub mod identifier;
 
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 use identifier::Identifier;
 use toast_core_announcement::Announcement;
 

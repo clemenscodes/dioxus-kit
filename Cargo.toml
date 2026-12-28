@@ -10,7 +10,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.6.1"
+version = "0.7.0"
 edition = "2024"
 publish = false
 license = "MIT"
@@ -24,8 +24,8 @@ unsafe_code = "forbid"
 name = "dioxus_kit"
 
 [workspace.dependencies]
-domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+domain_driven_design_application = { git = "https://github.com/clemenscodes/ddd" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.0" }
 frame_infrastructure_container_dioxus = { path = "crates/frame/infrastructure/container/dioxus" }
 frame_infrastructure_region_dioxus = { path = "crates/frame/infrastructure/region/dioxus" }
 toast_application = { path = "crates/toast/application" }

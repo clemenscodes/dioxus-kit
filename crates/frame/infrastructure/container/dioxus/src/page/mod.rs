@@ -5,7 +5,7 @@ use dioxus::prelude::{
 };
 
 #[derive(Props, Clone, PartialEq)]
-pub struct PageModel<FrameType: Frame<Output = Element>> {
+pub struct PageView<FrameType: Frame<Output = Element>> {
     #[props(default)]
     frame: FrameType,
     #[props(extends = GlobalAttributes)]
@@ -13,8 +13,8 @@ pub struct PageModel<FrameType: Frame<Output = Element>> {
 }
 
 #[component]
-pub fn Page<FrameType: Frame<Output = Element>>(props: PageModel<FrameType>) -> Element {
-    let PageModel { frame, attributes } = props;
+pub fn Page<FrameType: Frame<Output = Element>>(props: PageView<FrameType>) -> Element {
+    let PageView { frame, attributes } = props;
     rsx! {
         div {
             ..attributes,
@@ -35,10 +35,10 @@ mod tests {
             Page { frame: RegionsFrame, class: "page" }
         };
 
-        let document = dioxus_ssr::render_element(element);
+        let text = dioxus_ssr::render_element(element);
 
         let expectation = r#"<div class="page"><p>header</p><p>body</p><p>footer</p></div>"#;
-        assert_eq!(document, expectation);
+        assert_eq!(text, expectation);
     }
 
     #[test]
@@ -47,8 +47,8 @@ mod tests {
             Page { frame: BodyFrame }
         };
 
-        let document = dioxus_ssr::render_element(element);
+        let text = dioxus_ssr::render_element(element);
 
-        assert_eq!(document, "<div><p>body</p></div>");
+        assert_eq!(text, "<div><p>body</p></div>");
     }
 }

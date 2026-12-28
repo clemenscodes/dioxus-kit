@@ -66,37 +66,19 @@ dependencies = [
 
 [[package]]
 name = "browser_application"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.0#b122e534b9b4ddd335f177e9afe742370148de01"
 dependencies = [
- "browser_core_entry",
- "browser_core_file",
  "browser_core_focus_ring",
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_entry"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_file"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
-dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.4.1"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.4.1#5120abc1c0fedd14691482796ce6747bf9254057"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.0#b122e534b9b4ddd335f177e9afe742370148de01"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
@@ -667,9 +649,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "domain_driven_design_core"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/ddd#41c0aa2c884363eff33aede405b8322a3dd67767"
+name = "domain_driven_design_application"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/ddd#1a4b6417288a24ff3619f5c4e35027a26b27c392"
 
 [[package]]
 name = "dunce"
@@ -731,7 +713,7 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "frame_infrastructure_container_dioxus"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -741,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "frame_infrastructure_region_dioxus"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -1789,37 +1771,36 @@ dependencies = [
 
 [[package]]
 name = "toast_application"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_core_announcement",
  "toast_core_queue",
 ]
 
 [[package]]
 name = "toast_core_announcement"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "toast_core_queue"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_core_announcement",
 ]
 
 [[package]]
 name = "toast_infrastructure_queue_store_dioxus"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "dioxus",
  "dioxus-ssr",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "toast_application",
- "toast_core_queue",
 ]
 
 [[package]]

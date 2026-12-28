@@ -2,15 +2,15 @@ use browser_application::frame::{Frame, Region};
 use dioxus::prelude::{Element, Props, component, dioxus_core, dioxus_signals, rsx};
 
 #[derive(Props, Clone, PartialEq)]
-pub(crate) struct RegionsModel<FrameType: Frame<Output = Element>> {
+pub(crate) struct RegionsView<FrameType: Frame<Output = Element>> {
     frame: FrameType,
 }
 
 #[component]
 pub(crate) fn Regions<FrameType: Frame<Output = Element>>(
-    props: RegionsModel<FrameType>,
+    props: RegionsView<FrameType>,
 ) -> Element {
-    let RegionsModel { frame } = props;
+    let RegionsView { frame } = props;
     let header = frame.maybe_header().map(|region| region.render());
     let body = frame.body().render();
     let footer = frame.maybe_footer().map(|region| region.render());

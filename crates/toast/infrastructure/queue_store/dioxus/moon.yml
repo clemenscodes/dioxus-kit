@@ -8,7 +8,6 @@ tags: ['crate', 'toast', 'infrastructure']
 
 dependsOn:
   - 'toast_application'
-  - 'toast_core_queue'
 
 tasks:
   cargo/compilation/browser:

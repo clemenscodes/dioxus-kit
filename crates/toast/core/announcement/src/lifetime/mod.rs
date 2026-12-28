@@ -1,6 +1,6 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::time::Duration;
+use core::time::Duration;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const DEFAULT_DURATION: Duration = Duration::from_secs(5);
 

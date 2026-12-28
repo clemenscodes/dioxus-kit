@@ -2,7 +2,7 @@
 
 The containers that show the regions of a `Frame` of `browser_application` in Dioxus: `Card`, `Page`
 and `Dialog`. They bring structure and behavior and no look. A program passes its own `class` and every
-other global attribute.
+other global attribute. Each takes its view, such as `CardView`, from the program.
 
 It belongs to the layer `infrastructure` and has the tags `frame` and `infrastructure`. It is compiled for
 the browser as well as for Linux. Its tests are pure and run with

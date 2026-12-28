@@ -8,6 +8,7 @@
   - [The lifetime](./announcement/lifetime/README.md)
 - [The dismissal](./dismissal/README.md)
 - [The store of the queue](./queue_store/README.md)
+  - [The record of the queue](./queue_store/record/README.md)
 - [The toast](./toast/README.md)
   - [The identifier](./toast/identifier/README.md)
   - [The list of the toasts](./toast/list/README.md)

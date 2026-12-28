@@ -1,5 +1,6 @@
 # The store of the queue
 
-`QueueStore` is the driven port that owns the queue. `read_queue` yields the queue and `save_queue`
-replaces it. `observe_queue` yields the queue too, and whatever shows it is shown again after the next
-`save_queue`. The commands read and the query observes, so a command never subscribes its caller.
+`QueueStore` is the driven port that owns the queue, and a `QueueRecord` crosses it. `read_record`
+yields the record and `save_record` replaces it. `observe_record` yields the record too, and whatever
+shows it is shown again after the next `save_record`. The commands read and the query observes, so a
+command never subscribes its caller.

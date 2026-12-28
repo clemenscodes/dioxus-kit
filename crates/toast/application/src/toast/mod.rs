@@ -4,8 +4,8 @@ pub mod query;
 
 use crate::announcement::lifetime::Lifetime;
 use crate::announcement::status::Status;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use identifier::Identifier;
 use toast_core_announcement::description::Description;
 use toast_core_queue::toast;

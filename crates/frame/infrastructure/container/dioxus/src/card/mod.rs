@@ -5,7 +5,7 @@ use dioxus::prelude::{
 };
 
 #[derive(Props, Clone, PartialEq)]
-pub struct CardModel<FrameType: Frame<Output = Element>> {
+pub struct CardView<FrameType: Frame<Output = Element>> {
     #[props(default)]
     frame: FrameType,
     #[props(extends = GlobalAttributes)]
@@ -13,8 +13,8 @@ pub struct CardModel<FrameType: Frame<Output = Element>> {
 }
 
 #[component]
-pub fn Card<FrameType: Frame<Output = Element>>(props: CardModel<FrameType>) -> Element {
-    let CardModel { frame, attributes } = props;
+pub fn Card<FrameType: Frame<Output = Element>>(props: CardView<FrameType>) -> Element {
+    let CardView { frame, attributes } = props;
     rsx! {
         section {
             ..attributes,
@@ -35,10 +35,10 @@ mod tests {
             Card { frame: RegionsFrame, class: "card" }
         };
 
-        let document = dioxus_ssr::render_element(element);
+        let text = dioxus_ssr::render_element(element);
 
         let expectation = r#"<section class="card"><p>header</p><p>body</p><p>footer</p></section>"#;
-        assert_eq!(document, expectation);
+        assert_eq!(text, expectation);
     }
 
     #[test]
@@ -47,8 +47,8 @@ mod tests {
             Card { frame: BodyFrame }
         };
 
-        let document = dioxus_ssr::render_element(element);
+        let text = dioxus_ssr::render_element(element);
 
-        assert_eq!(document, "<section><p>body</p></section>");
+        assert_eq!(text, "<section><p>body</p></section>");
     }
 }

@@ -7,7 +7,7 @@ use dioxus::prelude::{
 use dioxus_primitives::dialog::{DialogContent, DialogRoot};
 
 #[derive(Props, Clone, PartialEq)]
-pub struct DialogModel<FrameType: Frame<Output = Element>> {
+pub struct DialogView<FrameType: Frame<Output = Element>> {
     #[props(default)]
     frame: FrameType,
     open_state: bool,
@@ -17,8 +17,8 @@ pub struct DialogModel<FrameType: Frame<Output = Element>> {
 }
 
 #[component]
-pub fn Dialog<FrameType: Frame<Output = Element>>(props: DialogModel<FrameType>) -> Element {
-    let DialogModel {
+pub fn Dialog<FrameType: Frame<Output = Element>>(props: DialogView<FrameType>) -> Element {
+    let DialogView {
         frame,
         open_state,
         open_state_change,
@@ -56,29 +56,29 @@ mod tests {
 
         pub(super) fn render_dialog(open_state: bool) -> String {
             let props = DialogPageProps { open_state };
-            let mut document = VirtualDom::new_with_props(DialogPage, props);
-            document.rebuild_to_vec();
-            document.render_immediate_to_vec();
-            dioxus_ssr::render(&document)
+            let mut page = VirtualDom::new_with_props(DialogPage, props);
+            page.rebuild_to_vec();
+            page.render_immediate_to_vec();
+            dioxus_ssr::render(&page)
         }
     }
 
     #[test]
     fn an_open_dialog_shows_the_regions_in_the_element_with_the_role_and_the_class() {
-        let document = helper::render_dialog(true);
+        let text = helper::render_dialog(true);
 
-        assert!(document.contains(r#"role="dialog""#), "{document}");
-        assert!(document.contains(r#"class="dialog""#), "{document}");
+        assert!(text.contains(r#"role="dialog""#), "{text}");
+        assert!(text.contains(r#"class="dialog""#), "{text}");
         assert!(
-            document.contains("<p>header</p><p>body</p><p>footer</p>"),
-            "{document}"
+            text.contains("<p>header</p><p>body</p><p>footer</p>"),
+            "{text}"
         );
     }
 
     #[test]
     fn a_closed_dialog_shows_nothing() {
-        let document = helper::render_dialog(false);
+        let text = helper::render_dialog(false);
 
-        assert!(!document.contains("dialog"), "{document}");
+        assert!(!text.contains("dialog"), "{text}");
     }
 }

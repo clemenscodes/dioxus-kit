@@ -1,7 +1,7 @@
 pub mod lifetime;
 pub mod status;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use lifetime::Lifetime;
 use status::Status;
 use toast_core_announcement::description::Description;
