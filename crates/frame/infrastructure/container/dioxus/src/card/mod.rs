@@ -1,8 +1,6 @@
 use crate::regions::Regions;
 use browser_application::frame::Frame;
-use dioxus::prelude::{
-    Attribute, Element, Props, component, dioxus_core, dioxus_elements, dioxus_signals, rsx,
-};
+use dioxus::prelude::{Attribute, Element, Props, component, dioxus_elements, rsx};
 
 #[derive(Props, Clone, PartialEq)]
 pub struct CardView<FrameType: Frame<Output = Element>> {

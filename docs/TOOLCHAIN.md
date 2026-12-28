@@ -15,11 +15,18 @@ No tool is installed outside it, and no task of moon reaches a tool the dev shel
 
 | Target | How it is built |
 |---|---|
-| `wasm32-unknown-unknown` | `cargo check`, for every crate |
+| `wasm32-unknown-unknown` | `cargo check`, for every application and every adapter |
+| `wasm32v1-none` | `cargo check`, for every crate tagged `nostd`, never shipped |
 | `x86_64-unknown-linux-gnu` | `cargo build` |
 
-`wasm32-unknown-unknown` is the browser. No program is built for it here. Every crate is checked for
-it, since the programs that use the crates run there.
+`wasm32-unknown-unknown` is the browser. No program is built for it here. Every application and
+every adapter is checked for it, and the cores they use with them, since the programs that use the
+crates run there.
+
+`wasm32v1-none` is WebAssembly without the standard library. No program is built for it. Every
+crate tagged `nostd` is checked for it with `cargo check`, so a crate that reaches the standard
+library, its own code or a crate from crates.io, is refused, which the tag `nostd` proves only for
+the crates of the workspace.
 
 ## rustfmt
 

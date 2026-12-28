@@ -1,9 +1,6 @@
 use crate::regions::Regions;
 use browser_application::frame::Frame;
-use dioxus::prelude::{
-    Attribute, Callback, Element, Props, component, dioxus_core, dioxus_elements, dioxus_signals,
-    rsx,
-};
+use dioxus::prelude::{Attribute, Callback, Element, Props, component, dioxus_elements, rsx};
 use dioxus_primitives::dialog::{DialogContent, DialogRoot};
 
 #[derive(Props, Clone, PartialEq)]

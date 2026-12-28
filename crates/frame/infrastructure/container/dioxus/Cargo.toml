@@ -15,7 +15,9 @@ path = "src/lib.rs"
 [dependencies]
 browser_application.workspace = true
 dioxus.workspace = true
+dioxus-core.workspace = true
 dioxus-primitives.workspace = true
+dioxus-signals.workspace = true
 
 [dev-dependencies]
 dioxus-ssr.workspace = true

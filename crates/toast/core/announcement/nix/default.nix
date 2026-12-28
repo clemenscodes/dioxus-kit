@@ -1,6 +1,6 @@
 {
   name = "toast_core_announcement";
   compilationTargets = {
-    browser = "wasm32-unknown-unknown";
+    web_assembly = "wasm32v1-none";
   };
 }

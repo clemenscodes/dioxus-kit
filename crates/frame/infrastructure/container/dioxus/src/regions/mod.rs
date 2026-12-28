@@ -1,5 +1,5 @@
 use browser_application::frame::{Frame, Region};
-use dioxus::prelude::{Element, Props, component, dioxus_core, dioxus_signals, rsx};
+use dioxus::prelude::{Element, Props, component, rsx};
 
 #[derive(Props, Clone, PartialEq)]
 pub(crate) struct RegionsView<FrameType: Frame<Output = Element>> {

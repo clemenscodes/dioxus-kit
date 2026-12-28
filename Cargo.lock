@@ -66,8 +66,8 @@ dependencies = [
 
 [[package]]
 name = "browser_application"
-version = "0.5.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.0#b122e534b9b4ddd335f177e9afe742370148de01"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "browser_core_focus_ring",
  "domain_driven_design_application",
@@ -75,8 +75,8 @@ dependencies = [
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.5.0"
-source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.0#b122e534b9b4ddd335f177e9afe742370148de01"
+version = "0.5.1"
+source = "git+https://github.com/clemenscodes/browser-kit?tag=v0.5.1#c0647342cfe9a16639dfe0487ea2dd75f8c5fce8"
 dependencies = [
  "domain_driven_design_application",
 ]
@@ -713,17 +713,19 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "frame_infrastructure_container_dioxus"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "browser_application",
  "dioxus",
+ "dioxus-core",
  "dioxus-primitives",
+ "dioxus-signals",
  "dioxus-ssr",
 ]
 
 [[package]]
 name = "frame_infrastructure_region_dioxus"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "browser_application",
  "dioxus",
@@ -1771,7 +1773,7 @@ dependencies = [
 
 [[package]]
 name = "toast_application"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "domain_driven_design_application",
  "toast_core_announcement",
@@ -1780,14 +1782,14 @@ dependencies = [
 
 [[package]]
 name = "toast_core_announcement"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "domain_driven_design_application",
 ]
 
 [[package]]
 name = "toast_core_queue"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "domain_driven_design_application",
  "toast_core_announcement",
@@ -1795,7 +1797,7 @@ dependencies = [
 
 [[package]]
 name = "toast_infrastructure_queue_store_dioxus"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "dioxus",
  "dioxus-ssr",

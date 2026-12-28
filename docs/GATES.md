@@ -128,12 +128,19 @@ tasks:
       mergeArgs: 'replace'
 ```
 
-Every crate of this repository reaches the browser, so its `nix/default.nix` names the target
+Every application and every adapter of this repository reaches the browser, so its `nix/default.nix` names the target
 `browser` in the attribute `compilationTargets`. Its `moon.yml` names the task
 `cargo/compilation/browser` in its `ci`, which runs `cargo check --release --locked --target
 wasm32-unknown-unknown --package <crate>` with the target directory `target/moon/compilation`, and
 `nix/build/compilation/browser` in its `pure`, which builds the check
 `compilation-browser-<crate>`. A check links nothing.
+
+Every crate built without the standard library, so every core, has the tag `nostd`. With the tag it
+inherits `.moon/tasks/nostd.yml`. The task `cargo/compilation/web_assembly` is part of its `ci` and
+runs `cargo check --release --locked --target wasm32v1-none --package <crate>` with the target
+directory `target/moon/compilation`. The task `nix/build/compilation/web_assembly` is part of its
+`pure` and builds the check `compilation-web_assembly-<crate>`, which the attribute
+`compilationTargets` of its `nix/default.nix` names. A check links nothing.
 
 The task `nix/build/licenses` of the root builds the check `licenses`, in which `cargo deny` compares
 the license of every crate with the list of `deny.toml`.
@@ -163,6 +170,7 @@ and the tag of its family:
 |---|---|
 | `frame` | every crate under `crates/frame` |
 | `toast` | every crate under `crates/toast` |
+| `nostd` | every crate built without the standard library |
 
 `.moon/workspace.yml` admits for a crate of each tag only the dependencies tagged as follows, and
 moon refuses to build its graph where a dependency breaks that. A dependency with the same tag is
@@ -176,6 +184,7 @@ always admitted:
 | `presentation` | `presentation`, `application`, `infrastructure` |
 | `frame` | `frame` |
 | `toast` | `toast` |
+| `nostd` | `nostd`, so a crate built without the standard library never reaches a crate built with it |
 
 The dependencies of the scopes
 `development` and `build` count as well, so a test of the domain names no adapter.

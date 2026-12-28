@@ -22,4 +22,5 @@ constraints:
     infrastructure: ['infrastructure', 'application']
     presentation: ['presentation', 'application', 'infrastructure']
     frame: ['frame']
+    nostd: ['nostd']
     toast: ['toast']
